@@ -1,23 +1,22 @@
-let n = Math.floor(Math.random() * 6) + 1;
+// Player 1
+let randomNumber1 = Math.floor(Math.random() * 6) + 1;
+let randomImage1 = "dice" + randomNumber1 + ".png";
 
-let randomdiceimage = "dice" + n + ".png";
-let randomsource1 = randomdiceimage;
+document.querySelector(".img1").setAttribute("src", randomImage1);
 
-let image1 = document.querySelectorAll("img")[0];
-image1.setAttribute("src", randomsource1);
+// Player 2
+let randomNumber2 = Math.floor(Math.random() * 6) + 1;
+let randomImage2 = "dice" + randomNumber2 + ".png";
 
-let p = Math.floor(Math.random() * 6) + 1;
+document.querySelector(".img2").setAttribute("src", randomImage2);
 
-let randomdiceimage2 = "dice" + p + ".png";
-let randomsource2 = randomdiceimage2;
-
-let image2 = document.querySelectorAll("img")[1];
-image2.setAttribute("src", randomsource2);
-
-if (n > p) {
+// Winner
+if (randomNumber1 > randomNumber2) {
     document.querySelector("h1").innerHTML = "🚩 Player 1 Wins!";
-} else if (p > n) {
+}
+else if (randomNumber2 > randomNumber1) {
     document.querySelector("h1").innerHTML = "Player 2 Wins! 🚩";
-} else {
+}
+else {
     document.querySelector("h1").innerHTML = "🚩 Draw! 🚩";
 }
